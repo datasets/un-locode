@@ -28,29 +28,44 @@
           {
             "name": "Change",
             "type": "string",
-            "description": "+ (newly added); X (to be removed); | (changed); # (name changed); = (reference entry); ! (US location with duplicate IATA code)"
+            "description": "+ (newly added); X (to be removed); | (changed); # (name changed); = (reference entry); ! (US location with duplicate IATA code)",
+            "constraints": {
+              "pattern": "[+|#!X=¦]"
+            }
           },
           {
             "name": "Country",
             "type": "string",
             "description": "ISO 3166 alpha-2 country code. Defined in country-codes.csv.",
-            "pattern": "[A-Z]{2}"
+            "constraints": {
+              "pattern": "[A-Z]{2}",
+              "required": true
+            }
           },
           {
             "name": "Location",
             "type": "string",
             "description": "3-character location code (letters and digits 2–9). Combined with Country it forms the full 5-character UN/LOCODE.",
-            "pattern": "[A-Z2-9]{3}"
+            "constraints": {
+              "pattern": "[A-Z2-9]{3}",
+              "required": true
+            }
           },
           {
             "name": "Name",
             "type": "string",
-            "description": "Official name of the location, may include diacritics."
+            "description": "Official name of the location, may include diacritics.",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "NameWoDiacritics",
             "type": "string",
-            "description": "Name of the location with diacritics replaced by their ASCII equivalents."
+            "description": "Name of the location with diacritics replaced by their ASCII equivalents.",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "Subdivision",
@@ -60,19 +75,27 @@
           {
             "name": "Status",
             "type": "string",
-            "description": "Approval/verification status of the entry. Defined in status-indicators.csv."
+            "description": "Approval/verification status of the entry. Defined in status-indicators.csv.",
+            "constraints": {
+              "pattern": "[A-Z]{2}"
+            }
           },
           {
             "name": "Function",
             "type": "string",
             "description": "8-character function classifier string indicating which transport functions the location serves. Each position corresponds to a function code defined in function-classifiers.csv; a digit means the function is present, a dash means absent.",
-            "pattern": "[01-][2-][3-][4-][5-][6-][7-][B-]"
+            "constraints": {
+              "pattern": "[01-][2-][3-][4-][5-][6-][7-][B-]",
+              "required": true
+            }
           },
           {
             "name": "Date",
             "type": "string",
             "description": "Edition date in YYMM format (2-digit year + 2-digit month, e.g. 0601 = June 2006, 1407 = July 2014). May be empty for some entries.",
-            "pattern": "[0-9]{4}"
+            "constraints": {
+              "pattern": "[0-9]{4}"
+            }
           },
           {
             "name": "IATA",
@@ -83,7 +106,9 @@
             "name": "Coordinates",
             "type": "string",
             "description": "Geographic coordinates in DDMM[N/S] DDDMM[W/E] format (degrees and minutes). May be empty.",
-            "pattern": "[0-9]{4}[NS] [0-9]{5}[WE]"
+            "constraints": {
+              "pattern": "[0-9]{4}[NS] [0-9]{5}[WE]"
+            }
           },
           {
             "name": "Remarks",
@@ -104,12 +129,19 @@
           {
             "name": "CountryCode",
             "type": "string",
-            "description": "ISO 3166 alpha-2 country code (2 uppercase letters)."
+            "description": "ISO 3166 alpha-2 country code (2 uppercase letters).",
+            "constraints": {
+              "pattern": "[A-Z]{2}",
+              "required": true
+            }
           },
           {
             "name": "CountryName",
             "type": "string",
-            "description": "Official English name of the country."
+            "description": "Official English name of the country.",
+            "constraints": {
+              "required": true
+            }
           }
         ]
       }
@@ -125,12 +157,18 @@
           {
             "name": "FunctionCode",
             "type": "string",
-            "description": "Single-character function code (0–8 or B) used in the Function field of code-list.csv."
+            "description": "Single-character function code (0–8 or B) used in the Function field of code-list.csv.",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "FunctionDescription",
             "type": "string",
-            "description": "Human-readable description of the transport or logistics function."
+            "description": "Human-readable description of the transport or logistics function.",
+            "constraints": {
+              "required": true
+            }
           }
         ]
       }
@@ -146,12 +184,19 @@
           {
             "name": "STStatus",
             "type": "string",
-            "description": "2-letter status code used in the Status field of code-list.csv."
+            "description": "2-letter status code used in the Status field of code-list.csv.",
+            "constraints": {
+              "pattern": "[A-Z]{2}",
+              "required": true
+            }
           },
           {
             "name": "STDescription",
             "type": "string",
-            "description": "Human-readable description of the approval or verification status."
+            "description": "Human-readable description of the approval or verification status.",
+            "constraints": {
+              "required": true
+            }
           }
         ]
       }
@@ -167,17 +212,27 @@
           {
             "name": "SUCountry",
             "type": "string",
-            "description": "ISO 3166 alpha-2 country code for the subdivision."
+            "description": "ISO 3166 alpha-2 country code for the subdivision.",
+            "constraints": {
+              "pattern": "[A-Z]{2}",
+              "required": true
+            }
           },
           {
             "name": "SUCode",
             "type": "string",
-            "description": "ISO 3166-2 subdivision code (without the country prefix)."
+            "description": "ISO 3166-2 subdivision code (without the country prefix).",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "SUName",
             "type": "string",
-            "description": "Name of the subdivision (state, province, region, etc.)."
+            "description": "Name of the subdivision (state, province, region, etc.).",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "SUType",
@@ -198,12 +253,19 @@
           {
             "name": "Country",
             "type": "string",
-            "description": "ISO 3166 alpha-2 country code the alias applies to."
+            "description": "ISO 3166 alpha-2 country code the alias applies to.",
+            "constraints": {
+              "pattern": "[A-Z]{2}",
+              "required": true
+            }
           },
           {
             "name": "Name",
             "type": "string",
-            "description": "Alternative country or region name, may include diacritics."
+            "description": "Alternative country or region name, may include diacritics.",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "NameWoDiacritics",
@@ -244,7 +306,8 @@
         "alias": {
           "minRows": 20
         }
-      }
+      },
+      "minRatio": 0.9
     }
   }
 }
