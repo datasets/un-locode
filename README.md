@@ -34,7 +34,7 @@ Columns of `data/code-list.csv`:
 
 ### Known limitations
 
-* The file follows UNECE's "Pre-Release (Latest)", not an official release. UNECE describes it as "for latest codes in between official releases", so it can contain codes approved after the last official biannual publication, and entries can still change.
+* The files on `main` follow UNECE's "Pre-Release (Latest)", not an official release. UNECE describes it as "for latest codes in between official releases", so it can contain codes approved after the last official biannual publication, and entries can still change. Official releases are tagged in this repo by release name (for example [`2025-1`](https://github.com/datasets/un-locode/tree/2025-1)); use a tag if you need the data exactly as officially released.
 * `Country` + `Location` is not unique. Some places have two entries, for example an old and a changed name (one with `#` in `Change`). Use `Change` and `Date` to tell them apart.
 * Rows with `Change` set to `X` are entries UNECE marks for removal. They stay in the file until a later release drops them.
 * The code for Namibia is the two letters `NA` (in `Country` and in `SUCountry`). Many tools read the text `NA` as "missing". Read the files as text and keep empty cells empty: `pd.read_csv("data/code-list.csv", dtype=str, keep_default_na=False)`.
@@ -64,6 +64,7 @@ Download the release into `release/` and build the data:
 ```bash
 ./scripts/fetch_release.sh
 make
+python3 scripts/validate.py   # checks the new data against the last commit; the monthly workflow runs it before committing
 ```
 
 `scripts/fetch_release.sh` downloads `https://unlocode.unece.org/downloads/unlocode-latest.zip`. To build from another zip, for example an official release, run `UNLOCODE_URL=<zip url> ./scripts/fetch_release.sh`. The zip must contain this folder layout:

@@ -34,6 +34,10 @@ jobs:
     - name: Download the release and build the data
       run: ./scripts/fetch_release.sh && make
 
+    # Fail closed: a failure here turns the run red and nothing is committed.
+    - name: Validate data
+      run: python3 scripts/validate.py --baseline-ref HEAD
+
     - name: Commit and push changes
       run: |
         git config user.name "Automated commit"
