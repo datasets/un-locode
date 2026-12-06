@@ -219,5 +219,32 @@
     "global-country-region-reference-data",
     "logistics",
     "worldwide-postal-code-database"
-  ]
+  ],
+  "upkeep": {
+    "gate": {
+      "resources": {
+        "code-list": {
+          "minRows": 100000
+        },
+        "country-codes": {
+          "minRows": 240,
+          "key": "CountryCode"
+        },
+        "function-classifiers": {
+          "minRows": 8,
+          "key": "FunctionCode"
+        },
+        "status-indicators": {
+          "minRows": 10,
+          "key": "STStatus"
+        },
+        "subdivision-codes": {
+          "minRows": 4000
+        },
+        "alias": {
+          "minRows": 20
+        }
+      }
+    }
+  }
 }

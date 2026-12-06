@@ -38,6 +38,8 @@ jobs:
     - name: Validate data
       run: python3 scripts/validate.py --baseline-ref HEAD
 
+    - uses: datasets/datapressr/.github/actions/data-gate@main
+
     - name: Commit and push changes
       run: |
         git config user.name "Automated commit"
