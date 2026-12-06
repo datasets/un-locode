@@ -64,8 +64,9 @@ Download the release into `release/` and build the data:
 ```bash
 ./scripts/fetch_release.sh
 make
-python3 scripts/validate.py   # checks the new data against the last commit; the monthly workflow runs it before committing
 ```
+
+The monthly workflow runs the shared data gate (datasets/datapressr; settings in `upkeep.gate` and the field constraints in `datapackage.json`) before it commits.
 
 `scripts/fetch_release.sh` downloads `https://unlocode.unece.org/downloads/unlocode-latest.zip`. To build from another zip, for example an official release, run `UNLOCODE_URL=<zip url> ./scripts/fetch_release.sh`. The zip must contain this folder layout:
 
