@@ -356,38 +356,11 @@
             "as": "Country name"
           }
         ],
-        "layer": [
-          {
-            "mark": {
-              "type": "bar",
-              "color": "#111827"
-            }
-          },
-          {
-            "mark": {
-              "type": "text",
-              "align": "left",
-              "dx": 4,
-              "fontSize": 11,
-              "color": "#555"
-            },
-            "encoding": {
-              "text": {
-                "field": "codes",
-                "type": "quantitative",
-                "format": ","
-              }
-            }
-          }
-        ],
         "encoding": {
           "y": {
             "field": "Country name",
             "type": "nominal",
-            "sort": {
-              "field": "rank",
-              "order": "ascending"
-            },
+            "sort": "-x",
             "axis": {
               "title": null
             }
@@ -414,6 +387,10 @@
               "title": "Location codes"
             }
           ]
+        },
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
         }
       }
     }
