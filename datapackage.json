@@ -1,7 +1,7 @@
 {
   "name": "un-locode",
-  "title": "UN-LOCODE Codelist",
-  "description": "UN/LOCODE is a geographic coding scheme developed and maintained by the United Nations Economic Commission for Europe (UNECE). It provides codes for locations used in international trade and transport, covering ports, airports, rail terminals, road terminals, and other transport-related locations worldwide.",
+  "title": "UN/LOCODE: codes for trade and transport locations",
+  "description": "The United States has about 21,000 of the world's 116,000 trade and transport location codes, more than any other country; France is next with about 14,000. The UN's five-character codes for ports, airports, rail and road terminals and other places in about 250 countries and territories, maintained by UNECE.",
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",
@@ -309,5 +309,109 @@
       },
       "minRatio": 0.9
     }
-  }
+  },
+  "views": [
+    {
+      "name": "codes-by-country",
+      "title": "The United States has more trade and transport location codes than any other country",
+      "description": "Number of UN/LOCODE entries for the ten countries with the most.",
+      "resources": [
+        "code-list"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "aggregate": [
+              {
+                "op": "count",
+                "as": "codes"
+              }
+            ],
+            "groupby": [
+              "Country"
+            ]
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "codes",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 10"
+          },
+          {
+            "calculate": "{'US':'United States','FR':'France','DE':'Germany','GB':'United Kingdom','IT':'Italy','BR':'Brazil','ES':'Spain','CA':'Canada','AU':'Australia','JP':'Japan','MX':'Mexico','IN':'India','CN':'China','SE':'Sweden','RU':'Russia','NL':'Netherlands','PL':'Poland','NO':'Norway','AR':'Argentina','ID':'Indonesia'}[datum.Country] || datum.Country",
+            "as": "Country name"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#111827"
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 11,
+              "color": "#555"
+            },
+            "encoding": {
+              "text": {
+                "field": "codes",
+                "type": "quantitative",
+                "format": ","
+              }
+            }
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "Country name",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null
+            }
+          },
+          "x": {
+            "field": "codes",
+            "type": "quantitative",
+            "axis": {
+              "title": "Location codes",
+              "format": ",d"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Country name",
+              "type": "nominal",
+              "title": "Country"
+            },
+            {
+              "field": "codes",
+              "type": "quantitative",
+              "format": ",",
+              "title": "Location codes"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }
