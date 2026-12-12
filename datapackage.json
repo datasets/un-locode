@@ -385,8 +385,8 @@
             "field": "Country name",
             "type": "nominal",
             "sort": {
-              "field": "codes",
-              "order": "descending"
+              "field": "rank",
+              "order": "ascending"
             },
             "axis": {
               "title": null
