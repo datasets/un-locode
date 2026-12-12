@@ -384,7 +384,10 @@
           "y": {
             "field": "Country name",
             "type": "nominal",
-            "sort": "-x",
+            "sort": {
+              "field": "codes",
+              "order": "descending"
+            },
             "axis": {
               "title": null
             }
@@ -394,7 +397,8 @@
             "type": "quantitative",
             "axis": {
               "title": "Location codes",
-              "format": ",d"
+              "format": ",d",
+              "tickCount": 5
             }
           },
           "tooltip": [
