@@ -1,53 +1,53 @@
-Country,Name,NameWoDiacritics
-AO,Novo Redondo = Sumbe,Novo Redondo = Sumbe
-AO,San Antonio do Zaire = Soyo,San Antonio do Zaire = Soyo
-AT,Vienna = Wien,Vienna = Wien
-BE,Antwerp = Antwerpen,Antwerp = Antwerpen
-CL,Easter Island = Isla de Pascua,Easter Island = Isla de Pascua
-CU,Havana = La Habana,Havana = La Habana
-DK,Copenhagen = København,Copenhagen = Kobenhavn
-DK,Århus = Aarhus,Arhus = Aarhus
-EG,Alexandria = El Iskandariya (Alexandria),Alexandria = El Iskandariya (Alexandria)
-EG,Borg El Arab = Burj al Arab,Borg El Arab = Burj al Arab
-EG,Cairo = El Qahira (Cairo),Cairo = El Qahira (Cairo)
-EG,Suez (As Suways) = As Suways (Suez),Suez (As Suways) = As Suways (Suez)
-EH,El Aaiún = Ejbei Uad el Aabd,El Aaiun = Ejbei Uad el Aabd
-EH,Villa Cisneros = Ad Dakhla,Villa Cisneros = Ad Dakhla
-FI,Espoonlahti = Espoo,Espoonlahti = Espoo
-FI,Kaukopää = Imatra,Kaukopaa = Imatra
-FI,Sibboviken (Sipoonlahti) = Sibbo (Sipoo),Sibboviken (Sipoonlahti) = Sibbo (Sipoo)
-FI,Sipoonlahti (Sibboviken) = Sibbo (Sipoo),Sipoonlahti (Sibboviken) = Sibbo (Sipoo)
-FI,Vaarala = Vanda (Vantaa),Vaarala = Vanda (Vantaa)
-FM,Truk = Chuuk,Truk = Chuuk
-FO,Fuglefjord = Fuglafirdi,Fuglefjord = Fuglafirdi
-GL,Christianshaab = Qasigiannguit (Christianshaab),Christianshaab = Qasigiannguit (Christianshaab)
-GL,Fredrikshaab = Paamiut,Fredrikshaab = Paamiut
-GL,Godhavn = Qeqertarsuaq,Godhavn = Qeqertarsuaq
-GL,Gronnedal = Kangilinguit,Gronnedal = Kangilinguit
-GL,Holsteinsborg = Sisimiut,Holsteinsborg = Sisimiut
-GL,Jakobshavn = Ilulissat,Jakobshavn = Ilulissat
-GL,Julianehaab = Qaqortoq,Julianehaab = Qaqortoq
-GL,Scoresbysund = Illorqortoormiut,Scoresbysund = Illorqortoormiut
-GL,Sondre Stromfjord = Kangerlussua,Sondre Stromfjord = Kangerlussua
-GL,Sukkertoppen = Manitsoq,Sukkertoppen = Manitsoq
-GL,Thule = Pituffik,Thule = Pituffik
-HR,Kardeljevo = Ploce,Kardeljevo = Ploce
-KG,Frunze = Bishkek,Frunze = Bishkek
-KH,Sihanoukville = Kâmpóng Saôm,Sihanoukville = Kampong Saom
-MG,Diego Suarez = Antsiranana,Diego Suarez = Antsiranana
-MM,Rangoon = Yangon,Rangoon = Yangon
-MM,Sandoway = Thandwe,Sandoway = Thandwe
-MY,Butterworth = Bagan Luar,Butterworth = Bagan Luar
-NL,Flushing = Vlissingen,Flushing = Vlissingen
-PG,Admiralty Island = Manus Island,Admiralty Island = Manus Island
-PH,Dadiangas = General Santos,Dadiangas = General Santos
-PT,Lisbon = Lisboa,Lisbon = Lisboa
-PT,Oporto = Porto,Oporto = Porto
-RU,Gorkiy = Nizhny Novgorod,Gorkiy = Nizhny Novgorod
-RU,Kuibyshev = Samara,Kuibyshev = Samara
-RU,Leningrad = Saint Petersburg,Leningrad = Saint Petersburg
-RU,Moscow = Moskva,Moscow = Moskva
-SA,Medina = Madinah,Medina = Madinah
-SE,Gothenburg = Göteborg,Gothenburg = Goteborg
-TT,Brighton = La Brea,Brighton = La Brea
-UA,Zhdanov = Mariupol,Zhdanov = Mariupol
+Country,Location,OldName,CurrentName,OldNameWoDiacritics,CurrentNameWoDiacritics
+AO,NDD,Novo Redondo,Sumbe,Novo Redondo,Sumbe
+AO,SZA,San Antonio do Zaire,Soyo,San Antonio do Zaire,Soyo
+AT,VIE,Vienna,Wien,Vienna,Wien
+BE,ANR,Antwerp,Antwerpen,Antwerp,Antwerpen
+CL,IPC,Easter Island,Isla de Pascua,Easter Island,Isla de Pascua
+CU,HAV,Havana,La Habana,Havana,La Habana
+DK,CPH,Copenhagen,København,Copenhagen,Kobenhavn
+DK,AAR,Århus,Aarhus,Arhus,Aarhus
+EG,ALY,Alexandria,El Iskandariya (Alexandria),Alexandria,El Iskandariya (Alexandria)
+EG,HBE,Borg El Arab,Burj al Arab,Borg El Arab,Burj al Arab
+EG,CAI,Cairo,El Qahira (Cairo),Cairo,El Qahira (Cairo)
+EG,SUZ,Suez (As Suways),As Suways (Suez),Suez (As Suways),As Suways (Suez)
+EH,EAI,El Aaiún,Ejbei Uad el Aabd,El Aaiun,Ejbei Uad el Aabd
+EH,VIC,Villa Cisneros,Ad Dakhla,Villa Cisneros,Ad Dakhla
+FI,ES2,Espoonlahti,Espoo,Espoonlahti,Espoo
+FI,IMA,Kaukopää,Imatra,Kaukopaa,Imatra
+FI,SIP,Sibboviken (Sipoonlahti),Sibbo (Sipoo),Sibboviken (Sipoonlahti),Sibbo (Sipoo)
+FI,SIP,Sipoonlahti (Sibboviken),Sibbo (Sipoo),Sipoonlahti (Sibboviken),Sibbo (Sipoo)
+FI,VAT,Vaarala,Vanda (Vantaa),Vaarala,Vanda (Vantaa)
+FM,TKK,Truk,Chuuk,Truk,Chuuk
+FO,,Fuglefjord,Fuglafirdi,Fuglefjord,Fuglafirdi
+GL,JCH,Christianshaab,Qasigiannguit (Christianshaab),Christianshaab,Qasigiannguit (Christianshaab)
+GL,JFR,Fredrikshaab,Paamiut,Fredrikshaab,Paamiut
+GL,JGO,Godhavn,Qeqertarsuaq,Godhavn,Qeqertarsuaq
+GL,JGR,Gronnedal,Kangilinguit,Gronnedal,Kangilinguit
+GL,JHS,Holsteinsborg,Sisimiut,Holsteinsborg,Sisimiut
+GL,JAV,Jakobshavn,Ilulissat,Jakobshavn,Ilulissat
+GL,JJU,Julianehaab,Qaqortoq,Julianehaab,Qaqortoq
+GL,OBY,Scoresbysund,Illorqortoormiut,Scoresbysund,Illorqortoormiut
+GL,SFJ,Sondre Stromfjord,Kangerlussua,Sondre Stromfjord,Kangerlussua
+GL,JSU,Sukkertoppen,Manitsoq,Sukkertoppen,Manitsoq
+GL,THU,Thule,Pituffik,Thule,Pituffik
+HR,PLE,Kardeljevo,Ploce,Kardeljevo,Ploce
+KG,FRU,Frunze,Bishkek,Frunze,Bishkek
+KH,KOS,Sihanoukville,Kâmpóng Saôm,Sihanoukville,Kampong Saom
+MG,DIE,Diego Suarez,Antsiranana,Diego Suarez,Antsiranana
+MM,RGN,Rangoon,Yangon,Rangoon,Yangon
+MM,SNW,Sandoway,Thandwe,Sandoway,Thandwe
+MY,BWH,Butterworth,Bagan Luar,Butterworth,Bagan Luar
+NL,VLI,Flushing,Vlissingen,Flushing,Vlissingen
+PG,MAS,Admiralty Island,Manus Island,Admiralty Island,Manus Island
+PH,GES,Dadiangas,General Santos,Dadiangas,General Santos
+PT,LIS,Lisbon,Lisboa,Lisbon,Lisboa
+PT,OPO,Oporto,Porto,Oporto,Porto
+RU,GOJ,Gorkiy,Nizhny Novgorod,Gorkiy,Nizhny Novgorod
+RU,KUF,Kuibyshev,Samara,Kuibyshev,Samara
+RU,LED,Leningrad,Saint Petersburg,Leningrad,Saint Petersburg
+RU,MOW,Moscow,Moskva,Moscow,Moskva
+SA,MED,Medina,Madinah,Medina,Madinah
+SE,GOT,Gothenburg,Göteborg,Gothenburg,Goteborg
+TT,LAB,Brighton,La Brea,Brighton,La Brea
+UA,MPW,Zhdanov,Mariupol,Zhdanov,Mariupol

@@ -11,7 +11,7 @@ Column definitions and types are in `datapackage.json`.
 * `data/code-list.csv`: one row per location entry.
 * `data/subdivision-codes.csv`: ISO 3166-2 subdivision codes and names used by the `Subdivision` column.
 * `data/country-codes.csv`: country codes and names as used in the code list.
-* `data/alias.csv`: alternative names of countries.
+* `data/alias.csv`: former or alternative place names (Leningrad, Frunze, Rangoon) with the name used now and its location code.
 * `data/function-classifiers.csv`: the meaning of each position of the `Function` column.
 * `data/status-indicators.csv`: the meaning of the `Status` column.
 
@@ -40,13 +40,13 @@ Columns of `data/code-list.csv`:
 * The code for Namibia is the two letters `NA` (in `Country` and in `SUCountry`). Many tools read the text `NA` as "missing". Read the files as text and keep empty cells empty: `pd.read_csv("data/code-list.csv", dtype=str, keep_default_na=False)`.
 * Codes and `Function` strings are text. `Location` can be made only of digits and letters such as `5MS`, and `Function` starts with digits or dashes. Do not let your tool turn them into numbers.
 * `Coordinates` is one text column in degrees and minutes, not two decimal numbers.
-* Rows without a location code (country-name rows and alias rows) are not in `code-list.csv`. The aliases are in `alias.csv`.
+* Rows without a location code (country-name rows and alias rows) are not in `code-list.csv`. The aliases are in `alias.csv`: join it to `code-list.csv` on `Country` and `Location` to look up a place by an old name.
 
 ## Data sources
 
 * [UN/LOCODE, published by UNECE](https://unlocode.unece.org/publications): the code list and its lookup tables. The build uses the file UNECE calls "Pre-Release (Latest)". Licence: unclear (see [License](#license)).
 
-Changes made to the source data: the script reads the release's Access database for the lookup tables and its three CSV parts for the code list. For `code-list.csv` it joins the three parts, moves the alias rows (`Change` set to `=`) to `alias.csv`, drops the country-name rows, swaps `Status` and `Function` where the release has them the wrong way round, removes duplicate rows (same country, location, name, subdivision, date and coordinates), and writes the columns in a fixed order. For `subdivision-codes.csv` it adds the subdivision type from the release's CSV file, collapses extra spaces and removes repeated lines. All files are written with LF line endings.
+Changes made to the source data: the script reads the release's Access database for the lookup tables and its three CSV parts for the code list. For `code-list.csv` it joins the three parts, moves the alias rows (`Change` set to `=`) to `alias.csv`, splitting each "Old = Current" name into two columns and adding the current place's location code where exactly one code-list entry matches, drops the country-name rows, swaps `Status` and `Function` where the release has them the wrong way round, removes duplicate rows (same country, location, name, subdivision, date and coordinates), and writes the columns in a fixed order. For `subdivision-codes.csv` it adds the subdivision type from the release's CSV file, collapses extra spaces and removes repeated lines. All files are written with LF line endings.
 
 Not endorsed by, or affiliated with, UNECE or the United Nations.
 

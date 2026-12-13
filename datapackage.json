@@ -245,7 +245,7 @@
     {
       "path": "data/alias.csv",
       "name": "alias",
-      "description": "Alternative names (aliases) for countries, extracted from UN/LOCODE source files. These are rows in the source data with Change code '=' and no location code.",
+      "description": "Former or alternative names of places, mapped to the name UN/LOCODE uses now, e.g. Leningrad to Saint Petersburg. Taken from the source's reference rows (Change code '=', written 'Old = Current'); Location gives the place's code where exactly one code-list entry matches.",
       "format": "csv",
       "mediatype": "text/csv",
       "schema": {
@@ -253,24 +253,42 @@
           {
             "name": "Country",
             "type": "string",
-            "description": "ISO 3166 alpha-2 country code the alias applies to.",
+            "description": "ISO 3166 alpha-2 country code.",
             "constraints": {
               "pattern": "[A-Z]{2}",
               "required": true
             }
           },
           {
-            "name": "Name",
+            "name": "Location",
             "type": "string",
-            "description": "Alternative country or region name, may include diacritics.",
+            "description": "Three-character location code of the current place in code-list.csv (join on Country and Location). Empty where no single code-list entry matches."
+          },
+          {
+            "name": "OldName",
+            "type": "string",
+            "description": "Former or alternative name, may include diacritics.",
             "constraints": {
               "required": true
             }
           },
           {
-            "name": "NameWoDiacritics",
+            "name": "CurrentName",
             "type": "string",
-            "description": "Alternative name with diacritics replaced by ASCII equivalents."
+            "description": "Name the source refers to, as written in the reference row. The code-list spelling can differ, e.g. 'Paamiut (Fredrikshaab)'.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "OldNameWoDiacritics",
+            "type": "string",
+            "description": "Old name with diacritics replaced by ASCII equivalents."
+          },
+          {
+            "name": "CurrentNameWoDiacritics",
+            "type": "string",
+            "description": "Current name with diacritics replaced by ASCII equivalents."
           }
         ]
       }

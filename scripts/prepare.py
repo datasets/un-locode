@@ -77,6 +77,45 @@ def remove_double_quotes(file_path):
         writer = csv.writer(outfile, quoting=csv.QUOTE_MINIMAL, lineterminator='\n')
         writer.writerows(rows)
 
+def _split_alias(value):
+    old, _, current = str(value).partition(' = ')
+    return old.strip(), current.strip()
+
+def _match_location(codes, current, current_wo, old, old_wo):
+    # The current name is usually the code-list name itself, or its start ("Paamiut (Fredrikshaab)").
+    hit = codes[(codes['Name'] == current) | (codes['NameWoDiacritics'] == current_wo)]
+    if hit.empty:
+        hit = codes[codes['Name'].str.startswith(current + ' (', na=False) |
+                    codes['NameWoDiacritics'].str.startswith(current_wo + ' (', na=False)]
+    # Otherwise the old name may be kept in brackets ("Nizhniy Novgorod (ex Gorkiy)").
+    if hit.empty:
+        hit = codes[codes['Name'].str.contains('(' + old, regex=False, na=False) |
+                    codes['Name'].str.contains('(ex ' + old, regex=False, na=False) |
+                    codes['NameWoDiacritics'].str.contains('(' + old_wo, regex=False, na=False) |
+                    codes['NameWoDiacritics'].str.contains('(ex ' + old_wo, regex=False, na=False)]
+    locations = hit['Location'].drop_duplicates()
+    return locations.iloc[0] if len(locations) == 1 else ''
+
+def split_aliases(alias_df, codelist_df):
+    """Split UN/LOCODE '=' rows ("Old = Current") into old and current names,
+    and add the LOCODE of the current place where exactly one code-list row matches."""
+    codes = codelist_df[codelist_df['Location'].fillna('') != ''][['Country', 'Location', 'Name', 'NameWoDiacritics']].fillna('')
+    rows = []
+    for _, row in alias_df.iterrows():
+        old, current = _split_alias(row['Name'])
+        old_wo, current_wo = _split_alias(row['NameWoDiacritics'])
+        country_codes = codes[codes['Country'] == row['Country']]
+        rows.append({
+            'Country': row['Country'],
+            'Location': _match_location(country_codes, current, current_wo, old, old_wo),
+            'OldName': old,
+            'CurrentName': current,
+            'OldNameWoDiacritics': old_wo,
+            'CurrentNameWoDiacritics': current_wo,
+        })
+    return pd.DataFrame(rows, columns=['Country', 'Location', 'OldName', 'CurrentName',
+                                       'OldNameWoDiacritics', 'CurrentNameWoDiacritics'], dtype=str)
+
 def process(extracted_files):
     # Process CSV files
     codelist_df = pd.DataFrame(columns=['Change', 'Country', 'Location', 'Name', 'NameWoDiacritics', 'Subdivision',
@@ -136,6 +175,7 @@ def process(extracted_files):
     codelist_df.to_csv(f"data/code-list.csv", index=False, lineterminator='\n')
 
     alias_df.drop_duplicates(inplace=True)
+    alias_df = split_aliases(alias_df, codelist_df)
     alias_df.to_csv(f"data/alias.csv", index=False, lineterminator='\n')
     print("Processed and saved UNLOCODE files")
     return

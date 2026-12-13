@@ -4,6 +4,7 @@ import os
 import pandas as pd
 from titlecase import titlecase
 import csv
+from prepare import split_aliases
 
 
 def process(extracted_files):
@@ -59,6 +60,7 @@ def process(extracted_files):
                     continue
             print(f"Processed {file_name}")
 
+    alias_df = split_aliases(alias_df, pd.read_csv('data/code-list.csv', dtype=str, keep_default_na=False))
     alias_df.to_csv(f"data/alias.csv", index=False, lineterminator='\n')
     print("Processed and saved UNLOCODE files")
     return
