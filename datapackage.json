@@ -245,7 +245,7 @@
     {
       "path": "data/alias.csv",
       "name": "alias",
-      "description": "Former or alternative names of places, mapped to the name UN/LOCODE uses now, e.g. Leningrad to Saint Petersburg. Taken from the source's reference rows (Change code '=', written 'Old = Current'); Location gives the place's code where exactly one code-list entry matches.",
+      "description": "Former or alternative names of places, mapped to the name UN/LOCODE uses now, e.g. Leningrad to Saint Petersburg. Taken from the source's reference rows (Change code '=', written 'Old = Current'); Location gives the place's code where the matching code-list entries share one location code.",
       "format": "csv",
       "mediatype": "text/csv",
       "schema": {
@@ -262,7 +262,7 @@
           {
             "name": "Location",
             "type": "string",
-            "description": "Three-character location code of the current place in code-list.csv (join on Country and Location). Empty where no single code-list entry matches."
+            "description": "Three-character location code of the current place in code-list.csv (join on Country and Location). Empty where no code-list entry, or entries with different codes, match."
           },
           {
             "name": "OldName",

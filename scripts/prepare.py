@@ -78,32 +78,44 @@ def remove_double_quotes(file_path):
         writer.writerows(rows)
 
 def _split_alias(value):
-    old, _, current = str(value).partition(' = ')
-    return old.strip(), current.strip()
+    value = '' if pd.isna(value) else str(value).strip()
+    old, sep, current = value.partition(' = ')
+    # A row without " = " names one place: keep it as both names.
+    return (old.strip(), current.strip()) if sep else (value, value)
+
+def _bracketed(names, old):
+    # The old name in brackets, whole: "(Godhavn)", "(ex Gorkiy)", or cut off at the end of the field.
+    if not old:
+        return pd.Series(False, index=names.index)
+    return (names.str.contains('(' + old + ')', regex=False, na=False) |
+            names.str.contains('(ex ' + old + ')', regex=False, na=False) |
+            names.str.endswith('(' + old, na=False) |
+            names.str.endswith('(ex ' + old, na=False))
 
 def _match_location(codes, current, current_wo, old, old_wo):
     # The current name is usually the code-list name itself, or its start ("Paamiut (Fredrikshaab)").
-    hit = codes[(codes['Name'] == current) | (codes['NameWoDiacritics'] == current_wo)]
+    if not current:
+        return ''
+    hit = codes[(codes['Name'] == current) | (current_wo != '') & (codes['NameWoDiacritics'] == current_wo)]
     if hit.empty:
         hit = codes[codes['Name'].str.startswith(current + ' (', na=False) |
-                    codes['NameWoDiacritics'].str.startswith(current_wo + ' (', na=False)]
+                    (current_wo != '') & codes['NameWoDiacritics'].str.startswith(current_wo + ' (', na=False)]
     # Otherwise the old name may be kept in brackets ("Nizhniy Novgorod (ex Gorkiy)").
     if hit.empty:
-        hit = codes[codes['Name'].str.contains('(' + old, regex=False, na=False) |
-                    codes['Name'].str.contains('(ex ' + old, regex=False, na=False) |
-                    codes['NameWoDiacritics'].str.contains('(' + old_wo, regex=False, na=False) |
-                    codes['NameWoDiacritics'].str.contains('(ex ' + old_wo, regex=False, na=False)]
+        hit = codes[_bracketed(codes['Name'], old) | _bracketed(codes['NameWoDiacritics'], old_wo)]
     locations = hit['Location'].drop_duplicates()
     return locations.iloc[0] if len(locations) == 1 else ''
 
 def split_aliases(alias_df, codelist_df):
     """Split UN/LOCODE '=' rows ("Old = Current") into old and current names,
-    and add the LOCODE of the current place where exactly one code-list row matches."""
+    and add the LOCODE of the current place where the matching code-list rows share one code."""
     codes = codelist_df[codelist_df['Location'].fillna('') != ''][['Country', 'Location', 'Name', 'NameWoDiacritics']].fillna('')
     rows = []
     for _, row in alias_df.iterrows():
         old, current = _split_alias(row['Name'])
         old_wo, current_wo = _split_alias(row['NameWoDiacritics'])
+        if not old:
+            continue
         country_codes = codes[codes['Country'] == row['Country']]
         rows.append({
             'Country': row['Country'],
