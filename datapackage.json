@@ -1,7 +1,7 @@
 {
   "name": "un-locode",
   "title": "UN/LOCODE: codes for trade and transport locations",
-  "description": "The United States has about 21,000 of the world's 116,000 trade and transport location codes, more than any other country; France is next with about 14,000. The UN's five-character codes for ports, airports, rail and road terminals and other places in about 250 countries and territories, maintained by UNECE.",
+  "description": "The UN lists 36 ports in Antarctica. The United States has about 21,000 of the world's 116,000 trade and transport location codes, more than any other country; France is next with about 14,000. The UN's five-character codes for ports, airports, rail and road terminals and other places in about 250 countries and territories, maintained by UNECE.",
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",

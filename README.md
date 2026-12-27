@@ -2,7 +2,7 @@
 
 # UN/LOCODE
 
-The United Nations Code for Trade and Transport Locations: five-character codes for ports, airports, rail and road terminals, cities and other places used in international trade and transport. The code list is maintained by UNECE.
+The UN lists 36 ports in Antarctica. The United Nations Code for Trade and Transport Locations: five-character codes for ports, airports, rail and road terminals, cities and other places used in international trade and transport. The code list is maintained by UNECE.
 
 Column definitions and types are in `datapackage.json`.
 
