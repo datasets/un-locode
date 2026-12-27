@@ -330,6 +330,180 @@
   },
   "views": [
     {
+      "name": "world-map",
+      "title": "Plot the UN's trade locations and a map of the world appears",
+      "description": "Each dot marks a patch of the globe, 1.5 degrees across, with at least one port, airport, rail terminal or other place that has a UN code and published coordinates. Darker dots hold more places. Orange: ports in Antarctica.",
+      "resources": [
+        "code-list"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "projection": {
+          "type": "equalEarth"
+        },
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "length(datum.Coordinates) == 12"
+              },
+              {
+                "calculate": "(toNumber(substring(datum.Coordinates,0,2)) + toNumber(substring(datum.Coordinates,2,4))/60) * (datum.Coordinates[4] == 'S' ? -1 : 1)",
+                "as": "lat"
+              },
+              {
+                "calculate": "(toNumber(substring(datum.Coordinates,6,9)) + toNumber(substring(datum.Coordinates,9,11))/60) * (datum.Coordinates[11] == 'W' ? -1 : 1)",
+                "as": "lon"
+              },
+              {
+                "calculate": "(floor(datum.lat/1.5)+0.5)*1.5",
+                "as": "la"
+              },
+              {
+                "calculate": "(floor(datum.lon/1.5)+0.5)*1.5",
+                "as": "lo"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "count",
+                    "as": "places"
+                  }
+                ],
+                "groupby": [
+                  "la",
+                  "lo"
+                ]
+              }
+            ],
+            "mark": {
+              "type": "circle",
+              "color": "#111827",
+              "size": 9
+            },
+            "encoding": {
+              "longitude": {
+                "field": "lo",
+                "type": "quantitative"
+              },
+              "latitude": {
+                "field": "la",
+                "type": "quantitative"
+              },
+              "opacity": {
+                "field": "places",
+                "type": "quantitative",
+                "scale": {
+                  "type": "log",
+                  "domain": [
+                    1,
+                    50
+                  ],
+                  "range": [
+                    0.35,
+                    1
+                  ],
+                  "clamp": true
+                },
+                "legend": null
+              },
+              "tooltip": [
+                {
+                  "field": "places",
+                  "type": "quantitative",
+                  "title": "Places with a code",
+                  "format": ","
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "length(datum.Coordinates) == 12"
+              },
+              {
+                "calculate": "(toNumber(substring(datum.Coordinates,0,2)) + toNumber(substring(datum.Coordinates,2,4))/60) * (datum.Coordinates[4] == 'S' ? -1 : 1)",
+                "as": "lat"
+              },
+              {
+                "calculate": "(toNumber(substring(datum.Coordinates,6,9)) + toNumber(substring(datum.Coordinates,9,11))/60) * (datum.Coordinates[11] == 'W' ? -1 : 1)",
+                "as": "lon"
+              },
+              {
+                "filter": "datum.Country == 'AQ' && datum.Function[0] == '1'"
+              }
+            ],
+            "mark": {
+              "type": "circle",
+              "color": "#f97316",
+              "size": 26,
+              "opacity": 1
+            },
+            "encoding": {
+              "longitude": {
+                "field": "lon",
+                "type": "quantitative"
+              },
+              "latitude": {
+                "field": "lat",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "Name",
+                  "type": "nominal",
+                  "title": "Antarctic port"
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "lo": -78,
+                  "la": -70,
+                  "t": "36 ports in Antarctica"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "color": "#c2410c",
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "align": "right"
+            },
+            "encoding": {
+              "longitude": {
+                "field": "lo",
+                "type": "quantitative"
+              },
+              "latitude": {
+                "field": "la",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          }
+        ],
+        "config": {
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12
+          },
+          "view": {
+            "stroke": null
+          }
+        }
+      }
+    },
+    {
       "name": "codes-by-country",
       "title": "The United States has more trade and transport location codes than any other country",
       "description": "Number of UN/LOCODE entries for the ten countries with the most.",
