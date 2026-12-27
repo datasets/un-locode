@@ -464,8 +464,8 @@
             "data": {
               "values": [
                 {
-                  "lo": -78,
-                  "la": -70,
+                  "lo": 20,
+                  "la": -89,
                   "t": "36 ports in Antarctica"
                 }
               ]
@@ -475,7 +475,9 @@
               "color": "#c2410c",
               "fontSize": 13,
               "fontWeight": "bold",
-              "align": "right"
+              "align": "center",
+              "baseline": "top",
+              "dy": 8
             },
             "encoding": {
               "longitude": {
