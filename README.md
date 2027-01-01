@@ -2,7 +2,7 @@
 
 # UN/LOCODE
 
-The UN lists 36 ports in Antarctica. The United Nations Code for Trade and Transport Locations: five-character codes for ports, airports, rail and road terminals, cities and other places used in international trade and transport. The code list is maintained by UNECE.
+UN/LOCODE is the United Nations Code for Trade and Transport Locations. Each code has five characters, two for the country and three for the place: NLRTM is Rotterdam, SGSIN is Singapore, USNYC is New York. This is the full list of about 116,000 codes for ports, airports, rail and road terminals, cities and other places, maintained by UNECE. It even lists 36 ports in Antarctica.
 
 Column definitions and types are in `datapackage.json`.
 
